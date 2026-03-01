@@ -1,0 +1,22 @@
+*{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.dash-home-container{
+
+}
+.dash-home-section1{
+    display: flex;
+    gap: 1vw;
+    margin: 5vh 5vw;
+}
+.dash-home-card1,.dash-home-card2{
+    background-color: white;
+    width: fit-content;
+    padding: 10px 15px;
+    border-radius: 20px;
+    text-align: center;
+    
+}
+.newproject-img,.newemployee-img{
+    height:30vh;
+}

@@ -1,0 +1,77 @@
+
+
+.dash-nav {
+    width: 100vw;
+    display: flex;
+    justify-content: space-between;
+    height: 6vh;
+    background-color: aquamarine;
+}
+
+.dash-nav div {
+    display: flex;
+}
+
+.dash-subcontainer {
+    display: flex;
+
+    width: 100vw;
+}
+
+.dash-cont-buttons {
+    display: flex;
+    box-sizing: border-box;
+    margin: 10px;
+    flex-direction: column;
+    background-color: var(--blue);
+    height: 91vh;
+    width: 15vw;
+    justify-content: space-between;
+    align-items: start;
+    border-radius: 10px;
+}
+.dash-cont-buttons button {
+    box-sizing: border-box;
+    width: 13vw;
+    margin-left: 1vw;
+    padding: 10px 20px;
+    margin-bottom: 10px;
+    font-size: large;
+    color: white;
+    background-color: unset;
+    border: none;
+    border-radius: 10px;
+}
+.dash-cont-buttons button:hover{
+    background-color: white;
+    color: var(--blue);
+}
+
+.dash-buttons {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1vh;
+}
+
+.dash-buttons button {
+    /* background-color: unset; */
+    /* border: none; */
+    display: flex;
+    /* justify-content: center; */
+    align-items: center;
+    margin-top: 1vh;
+    gap: 10px;
+}
+
+.logout{
+    display: flex;
+    align-items: center;gap: 10px;
+}
+
+.dashboard-sections {
+    box-sizing: border-box;
+    margin: 10px;
+    background-color: var(--grey);
+    width: 85vw;
+    border-radius: 10px;
+}

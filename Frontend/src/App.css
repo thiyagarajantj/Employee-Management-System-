@@ -1,0 +1,9 @@
+*{
+  margin: 0px;
+  padding: 0px;
+}
+:root{
+  --blue:rgb(130, 113, 255);
+  --grey:rgb(241, 241, 241);
+  --black:rgb(36, 48, 64);
+}
