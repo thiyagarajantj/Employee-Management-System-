@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import { FaPen } from "react-icons/fa";
 import "./AddEmployee.css";
+import axios from "axios";
 
 export const AddEmployee = () => {
 
@@ -12,7 +13,7 @@ export const AddEmployee = () => {
     const [selectedCountry, setSelectedCountry] = useState("India");
     const [selectedState, setSelectedState] = useState("");
 
-    // 🔥 SINGLE STATE FOR ALL FORM DATA
+   
     const [formData, setFormData] = useState({
         firstName: "",
         lastName: "",
@@ -42,7 +43,7 @@ export const AddEmployee = () => {
         UAE: { code: "+971", states: ["Dubai", "Abu Dhabi", "Sharjah"] }
     };
 
-    // 🔥 COMMON INPUT HANDLER
+  
     const handleChange = (e) => {
         const { name, value } = e.target;
         setFormData(prev => ({
@@ -77,7 +78,7 @@ export const AddEmployee = () => {
         setchangecolor(false)
     };
 
-    const handlesubmit = (e) => {
+    const handlesubmit = async (e) => {
         e.preventDefault();
 
         if (!image) {
@@ -97,6 +98,32 @@ export const AddEmployee = () => {
 
             console.log("Employee Data ✅", finalData);
             alert("Employee Saved Successfully ✅");
+            
+            await axios.post("http://localhost:3000/newUsers",formData);
+            alert("Data Stored Sucessfully")
+            setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        mobile: "",
+        dob: "",
+        bloodGroup: "",
+        country: "India",
+        state: "",
+        employeeType: "",
+        joiningDate: "",
+        employeeId: "",
+        designation: "",
+        department: "",
+        team: "",
+        experience: "",
+        university: "",
+        qualification: "",
+        grade: "",
+        startDate: "",
+        endDate: ""
+    })
+        
         }
     };
 

@@ -1,10 +1,13 @@
 // import { useState } from 'react'
 // import reactLogo from './assets/react.svg'
 // import viteLogo from '/vite.svg'
+import { BrowserRouter } from 'react-router-dom'
 import './App.css'
 import { Dashboard } from './Pages/hr-Dashboard/Dashboard'
 
 import { Login } from './Pages/Login'
+import { MainRouter } from './Pages/Routers'
+
 
 function App() {
 
@@ -13,7 +16,10 @@ function App() {
     <>
   {/* <h2>Hai</h2> */}
   {/* <Login/> */}
-  <Dashboard/>
+  {/* <Dashboard/> */}
+  <BrowserRouter>
+    <MainRouter/>
+  </BrowserRouter>
     </>
   )
 }

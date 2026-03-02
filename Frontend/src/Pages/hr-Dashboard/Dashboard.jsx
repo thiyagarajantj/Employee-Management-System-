@@ -8,6 +8,7 @@ import CorporateFareIcon from '@mui/icons-material/CorporateFare';
 import AssignmentIcon from '@mui/icons-material/Assignment';
 import UnpublishedIcon from '@mui/icons-material/Unpublished';
 import LoginIcon from '@mui/icons-material/Login';
+import { Outlet } from 'react-router-dom';
 
 export const Dashboard = () => {
     return (
@@ -38,7 +39,9 @@ export const Dashboard = () => {
                 </div>
                 <div className='dashboard-sections'>
                     {/* <Dashhome/> */}
-                    <AddEmployee/>
+                    {/* <AddEmployee/> */}
+                    <Outlet/>
+                    
                 </div>
             </div>
         </div>

@@ -2,8 +2,11 @@ import React from 'react'
 import newproject from '..//..//assets/newproject.jpeg'
 import newemployee from '..//..//assets/newmember.jpeg'
 import '../hr-Dashboard/Dashhome.css'
+import { useNavigate } from 'react-router-dom'
 
 export const Dashhome = () => {
+    var nav = useNavigate();
+
   return (
     <div>
         <div className="dash-home-container">
@@ -14,7 +17,7 @@ export const Dashhome = () => {
                 </div>
                 <div className='dash-home-card2' >
                     <img src={newemployee} alt="" className='newemployee-img'/>
-                    <p>Add Employee</p>
+                    <p onClick={()=>nav('/newregis')}>Add Employee</p>
                 </div>
             </div>
             <div className='dash-home-section2'></div>

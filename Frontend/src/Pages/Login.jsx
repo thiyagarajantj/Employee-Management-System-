@@ -5,11 +5,12 @@ import logo from '..//assets/tjlogo.jpeg'
 import loginimg from '..//assets/lg2.png'
 
 import "../Pages/Login.css"
+import { useNavigate } from 'react-router-dom'
 
 export const Login = () => {
-
-  var [loginpage,setloginpage] = useState(false)
-  var [loginDetails,setDetails] = useState({
+  var nav = useNavigate();
+  const [loginpage,setloginpage] = useState(false)
+  const [loginDetails,setDetails] = useState({
     email:"",
     password:""
   })
@@ -20,7 +21,7 @@ export const Login = () => {
 
   var handlesubmit = (e)=>{
     e.preventDefault();
-
+    nav('/Dashboard')
   }
 
   return (
