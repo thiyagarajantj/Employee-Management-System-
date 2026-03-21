@@ -1,0 +1,237 @@
+.project-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    /* border: 1px solid white; */
+}
+
+.project-table th{
+    padding: 10px;
+    text-align: center;
+    background-color: var(--blue);
+    color: white;
+    border: 1px solid #ddd;
+}
+.project-table tr  td {
+    border: 1px solid #ddd;
+    padding: 10px 0px 10px 0px;
+    text-align: center;
+
+}
+
+.update-btn {
+    box-sizing: border-box;
+    padding: 6px 1px;
+    background: #3498db;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.update-btn:hover {
+    background: #217dbb;
+    transform: scale(1.00);
+}
+
+.status {
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.status.pending {
+    background: #ffd6d6;
+    color: #b30000;
+}
+
+.status.inprocess {
+    background: #fff0b3;
+    color: #996600;
+    /* font-size: xx-small; */
+}
+
+.status.complete {
+    background: #ccffcc;
+    color: #006600;
+}
+
+
+/* overlay background */
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+}
+
+
+/* popup card */
+
+.status-card {
+    background: white;
+    padding: 20px;
+    margin: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    width: 220px;
+    text-align: center;
+}
+
+/* animation */
+
+.animate-card {
+    animation: slideUp 0.4s ease;
+}
+.project-table tbody tr:nth-child(odd){
+    background-color: white;
+}
+.project-table tbody tr:nth-child(even){
+    background-color:rgba(130, 113, 255, 0.07);
+}
+
+
+@keyframes slideUp {
+    from {
+        transform: translateY(80px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+
+.status-card button {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 8px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.process-btn {
+    background: #f1c40f;
+}
+
+.process-btn:hover {
+    background: #d4ac0d;
+}
+
+.complete-btn {
+    background: #2ecc71;
+    color: white;
+}
+
+.complete-btn:hover {
+    background: #27ae60;
+}
+
+.close-btn {
+    background: #e74c3c;
+    color: white;
+}
+
+.close-btn:hover {
+    background: #c0392b;
+}
+
+.success-toast {
+    position: absolute;
+    z-index: 1;
+    top: 20px;
+    right: 20px;
+    background: #2ecc71;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    animation: toastSlide 0.4s ease;
+}
+
+@keyframes toastSlide {
+    from {
+        transform: translateX(100px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+/* MOBILE RESPONSIVE */
+
+@media screen and (max-width:600px){
+
+.project-table{
+font-size:12px;
+}
+
+.project-table th{
+    box-sizing: border-box;
+    padding: 10px  0px 10px 0px;
+    font-size:10px;
+}
+.project-table td{
+    box-sizing: border-box;
+padding:1px 0px 1px 0px;
+font-size: 8px;
+}
+
+.update-btn{
+padding:4px 6px;
+font-size:11px;
+}
+
+.status{
+padding:3px 6px;
+font-size:11px;
+}
+
+.emp-info p{
+font-size:12px;
+margin:4px 0;
+}
+
+h2{
+font-size:18px;
+}
+
+/* popup card mobile */
+
+.status-card{
+width:180px;
+padding:15px;
+}
+
+.status-card h4{
+font-size:14px;
+}
+
+.status-card button{
+font-size:12px;
+padding:6px;
+}
+.update-btn{
+    margin: 1px;
+    padding: 1px 0px 1px 0px;
+    font-size: 8px;
+}
+.status.inprocess{
+    font-size: 6px;
+}
+}

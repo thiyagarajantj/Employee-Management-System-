@@ -3,6 +3,9 @@
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
+.mobile-img{
+    display: none;
+}
 .login-nav {
     display: flex;
     justify-content: space-between;
@@ -141,4 +144,132 @@
     margin-left: 10%;
     height: 2px;
     width: 50px;
+}
+@media (max-width: 1024px){
+
+.logo{
+    width: 14vw;
+}
+
+.nav-btn{
+    padding: 10px 20px;
+    font-size: medium;
+}
+
+.homeparas{
+    width: 40vw;
+    top: 32vh;
+    right: 6vw;
+}
+
+.login-form{
+    width: 40vw;
+    right: 6vw;
+}
+
+.log-input{
+    width: 22vw;
+}
+}
+@media (max-width: 800px){
+
+.wel{
+    display: none;
+}
+
+.mobile-img{
+    display: block;
+    width: 100vw;
+    height: 42vh;
+}
+.homeparas{
+    /* position: static; */
+    width: 90%;
+    /* height: auto; */
+    /* margin: auto; */
+    top: 50vh;
+    /* margin-top: 100vh; */
+    /* margin-top: 20px; */
+    text-align: center;
+    height: 80vh;
+}
+}
+@media (max-width: 800px){
+
+.login-nav{
+    align-items: center;
+}
+
+.logo{
+    width: 20vw;
+    height: auto;
+}
+
+.nav-btn{
+    margin-right: 5vw;
+    padding: 8px 16px;
+    font-size: small;
+}
+
+.wel{
+    height: auto;
+}
+
+.homeparas{
+    /* position: static; */
+    width: 90%;
+    /* height: auto; */
+    /* margin: auto; */
+    margin-top: 10vh;
+    margin-top: 20px;
+    text-align: center;
+    height: 80vh;
+}
+
+.login-form{
+    /* position: static; */
+    top: 30vh;
+    width: 90%;
+    height: auto;
+    margin: auto;
+    margin-top: 20px;
+    padding: 20px;
+}
+
+.log-input{
+    width: 80%;
+}
+
+.home-para1{
+    font-size: x-large;
+}
+}
+@media (max-width: 480px){
+
+.logo{
+    width: 28vw;
+}
+
+.nav-btn{
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.home-para1{
+    font-size: large;
+}
+
+.home-btn{
+    padding: 10px 15px;
+    font-size: medium;
+}
+
+.log-input{
+    width: 90%;
+    font-size: medium;
+}
+
+.log-btn{
+    font-size: medium;
+}
 }

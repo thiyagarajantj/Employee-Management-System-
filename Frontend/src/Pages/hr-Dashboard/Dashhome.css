@@ -1,22 +1,220 @@
-*{
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+.dash-homemain-container {
+    padding: 16px;
+    box-sizing: border-box;
+    width: 100%;
+    overflow-x: hidden;
 }
-.dash-home-container{
+
+/* TOP SECTION: action cards + chart side by side */
+.dash-home-container {
+    box-sizing: border-box;
+    justify-content: space-evenly;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: 100%;
+}
+
+/* ACTION CARDS */
+.dash-home-section1 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-start;
+    flex-shrink: 0;
+    /* margin-top: 5vh; */
+}
+
+.dash-home-card1,
+.dash-home-card2 {
+    background-color: white;
+    padding: 16px;
+    border-radius: 16px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    flex: 1 1 140px;
+    max-width: 200px;
+    height: fit-content;
+    transition: transform 0.2s;
+}
+
+.dash-home-card1 p,
+.dash-home-card2 p {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    font-size: smaller;
+    margin-top: 8px;
+}
+
+.dash-home-card1:hover,
+.dash-home-card2:hover {
+    transform: translateY(-3px);
+}
+
+.newproject-img,
+.newemployee-img {
+    width: 100%;
+    max-width: 160px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* CHART — must have explicit width for ResponsiveContainer to work */
+.dash-home-chart {
+    /* flex: 1 1 300px; */
+    min-width: 0;
+    background: white;
+    border-radius: 12px;
+    padding: 56px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+    box-sizing: border-box;
+    width: 40vw;
+    height: 46vh;
+}
+.s{
+    /* background-color:var(--blue); */
+    background-color: white;
+    padding: 1vh 1vw;
+    border-radius: 10px;
+}
+
+.grp-t {
+    margin: 0 0 12px 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* STAT CARDS */
+.dash-home-section2 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 10vh;
+    width: 100%;
 
 }
-.dash-home-section1{
+
+.dash-home-section2 > div {
+    flex: 1 1 160px;
+    padding: 20px 16px;
     display: flex;
-    gap: 1vw;
-    margin: 5vh 5vw;
-}
-.dash-home-card1,.dash-home-card2{
+    flex-direction: column;
+    gap: 8px;
+    border-radius: 12px;
     background-color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+    min-width: 0;
+}
+
+.ip-icon {
+    background-color: var(--blue);
+    padding: 8px 10px;
+    font-size: 1.4rem;
+    border-radius: 10px;
+    color: white;
     width: fit-content;
-    padding: 10px 15px;
-    border-radius: 20px;
-    text-align: center;
+}
+
+.fp {
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+.sp {
+    font-size: 0.85rem;
+    color: grey;
+    margin: 0;
+}
+.linechart{
+    height: 30vh;
+    width:50vw;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+    .dash-home-container {
+        flex-direction: column;
+    }
+
+    .dash-home-chart {
+        width: 100%;
+        flex: none;
+    }
+
+    .dash-home-card1,
+    .dash-home-card2 {
+        max-width: 100%;
+        flex: 1 1 120px;
+    }
+
+    .dash-home-section2 > div {
+        flex: 1 1 130px;
+    }
+    .dash-home-chart{
+        display: none;
+    }
+    .fp{
+        font-size: smaller;
+
+    }
+    .sp{
+        font-size: x-small;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .dash-homemain-container {
+        padding: 10px;
+        /* height: 40vh; */
+    }
+
+    /* .dash-home-section1 {
+        margin-top: 0vh;
+        justify-content: center;
+        width: 100%;
+    } */
+
+    .dash-home-section2 {
+        /* flex-direction: column; */
+        /* position: absolute;
+        top: 40vh; */
+    }
+
+    /* .dash-home-section2 > div {
+        width: 80%;
+       
+    } */
+
+   /* .ip-icon{
+    font-size: small;   
+    padding: 1px;
+   } */
+   /* .dash-home-card2,.dash-home-card1{
+    height: 10vh;
     
+   } */
+   /* .dash-home-card2 img , .dash-home-card1 img{
+    height: 60px;
+   } */
+   /* .dash-home-card2 p, .dash-home-card1 p{
+    font-size: 15px;
+    position: absolute;
+    top: 30px;
+    padding-left: 10px;
+   } */
+   .linechart{
+    height: 50px;
+    width: 300px;
+   }
+   .s{
+    background-color:unset;
+   }
 }
-.newproject-img,.newemployee-img{
-    height:30vh;
-}
+
+

@@ -1,23 +1,21 @@
-* {
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif
-}
-
 .addemployee-container {
     box-sizing: border-box;
-    margin: 10px;
-    height: 80vh;
+    margin: 20px auto;
     background-color: white;
-    width: 75vw;
+    width: calc(100% - 32px);
+    max-width: 900px;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
-    margin-top: 5vh;
-    margin-left: 4vw;
     border-radius: 20px;
-    padding: 2%;
+    padding: 24px;
+    overflow: hidden;
 }
 
 .addemployee-nav {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .addemployee-page-section {
@@ -26,75 +24,75 @@
 }
 
 .pageline-center {
-    box-sizing: border-box;
     height: 2px;
-    margin: 1vw;
+    margin: 0 10px;
     background-color: var(--black);
-    width: 2vw;
+    width: 30px;
 }
 
 .bottom-line1 {
-    box-sizing: border-box;
     background-color: var(--blue);
     height: 2px;
-    width: 1vw;
-    margin: 2px 0px 0px 2px;
+    width: 24px;
+    margin: 2px 0 0 2px;
 }
-.bottom-line1-1{
-    box-sizing: border-box;
-    background-color: white;
+
+.bottom-line1-1 {
+    background-color: #ddd;
     height: 2px;
-    width: 1vw;
-    margin: 2px 0px 0px 2px;
+    width: 24px;
+    margin: 2px 0 0 2px;
 }
-.bottom-line2{
-    box-sizing: border-box;
-    background-color: white;
+
+.bottom-line2 {
+    background-color: #ddd;
     height: 2px;
-    width: 1vw;
-    margin: 2px 0px 0px 2px;
+    width: 24px;
+    margin: 2px 0 0 2px;
 }
 
 .emphr {
-    box-sizing: border-box;
-    margin-top: 10px;
+    margin-top: 12px;
+    margin-bottom: 0;
 }
 
+/* FORM LAYOUT — side by side on desktop */
 .form-cont {
     box-sizing: border-box;
+    margin-top: 2vh;
     display: flex;
-    height: 65vh;
-    /* padding-top: 10vh;0 */
-    width: 70vw;
+    flex-wrap: wrap;
+    /* gap: 34px; */
+    width: 100%;
+    box-sizing: border-box;
     /* background-color: yellowgreen; */
-    /* align-items: center; */
-    /* padding: 6%; */
 }
 
+/* PROFILE IMAGE */
 .p-container {
     box-sizing: border-box;
+    margin-top: 20vh;
+    margin-left: 1vw;
+    margin-right: 1vw;
     display: flex;
     justify-content: center;
-    align-items: center;
-    width: 35vw;
+    align-items: flex-start;
+    padding-top: 20px;
+    flex: 0 0 auto;
 }
 
 .image-wrapper {
-    box-sizing: border-box;
-    overflow-X: hidden;
-    margin: 1vh;
     position: relative;
-    width: 150px;
-    height: 150px;
+    width: 130px;
+    height: 130px;
+    flex-shrink: 0;
 }
 
 .profile-img {
-    box-sizing: border-box;
     width: 100%;
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    border: 3px solid #eee;
 }
 
 .placeholder {
@@ -105,8 +103,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
+    font-size: 13px;
     color: #888;
+    text-align: center;
 }
 
 .edit-icon {
@@ -115,105 +114,256 @@
     right: 5px;
     background: #fff;
     border-radius: 50%;
-    padding: 8px;
+    padding: 7px;
     cursor: pointer;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
-.from-sections{
+
+/* FORM FIELDS */
+.from-sections {
+    flex: 1 1 280px;
+    min-width: 0;
     box-sizing: border-box;
+}
+
+/* FIELD ROWS */
+.from-section1,
+.from-section2,
+.from-section2-1,
+.from-section3,
+.from-section3-1,
+.from-section4 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.from-section1 > div,
+.from-section2 > div,
+.from-section2-1 > div,
+.from-section3 > div,
+.from-section3-1 > div,
+.from-section4 > div {
+    flex: 1 1 160px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.from-sections label {
+    color: rgb(78, 77, 77);
+    font-size: 0.82rem;
+    margin-bottom: 4px;
+}
+
+.from-sections input {
+    box-sizing: border-box;
+    padding: 7px 10px;
+    outline: none;
+    border: 1px solid #ddd;
+    border-radius: 4px;
     width: 100%;
+    font-size: 0.9rem;
 }
-.from-section1{
-    display: flex;
-    margin-top: 6vh;
-    gap: 8vw;
-    /* justify-content: space-evenly; */
+
+.from-sections input:focus {
+    border: 1px solid rgb(130, 113, 255);
 }
-.from-sections input{
+
+.from-sections select {
     box-sizing: border-box;
-    margin-top: 1vh;
-    padding: 5px 8px;
-    /* border-radius: 2px; */
-    
-    /* font-size: medium; */
-    /* border: none; */
-    /* border-bottom: 1px solid black; */
+    padding: 7px 10px;
     outline: none;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 100%;
+    font-size: 0.9rem;
 }
-.from-sections input:focus{
-    outline: none;
-    border: 1px solid rgb(130,113,255);
-    /* border-bottom: 2px solid rgb(130,113,255); */
-}
-.from-sections select{
-    width: 10vw;
-     box-sizing: border-box;
-    margin-top: 1vh;
-    padding: 5px 8px;
-    /* border-radius: 2px; */
-    
-    /* font-size: medium; */
-    /* border: none; */
-    /* border-bottom: 1px solid black; */
-    outline: none;
-}
-.from-section2{
+
+.from-section-4-1 {
     display: flex;
-    margin-top: 2vh;
-    margin-bottom: 1vh;
-    gap: 8vw;
-    /* justify-content: space-evenly; */
+    flex-wrap: wrap;
+    gap: 2px;
+    flex: 1 1 200px;
+    min-width: 0;
 }
-.from-section2-1{
+
+.from-section-4-1 > div {
+    flex: 1 90px;
+    min-width: 0;
     display: flex;
-    margin-top: 2vh;
-    margin-bottom: 1vh;
-    gap: 10vw;
-    /* justify-content: space-evenly; */
+    flex-direction: column;
 }
-.from-section3{
-    display: flex;
-    margin-top: 2vh;
-    gap: 9.5vw;
-    /* justify-content:space-evenly ;    */
+
+.from-text {
+    color: rgb(28, 27, 27);
+    font-size: 0.95rem;
+    margin-top: 16px;
+    font-weight: 500;
 }
-.from-section3-1{
-    display: flex;
-    margin-top: 2vh;
-    gap: 8vw;
-    /* justify-content:space-evenly ;    */
-}
-.from-section4{
-    margin-top: 2vh;
-    gap: 8vw;
-    display: flex;
-    /* justify-content: space-evenly; */
-}
-.from-section-4-1{
-    display: flex;
-    gap: 1VW;
-}
-.from-sections label{
-    color:rgb(78, 77, 77);
-    font-size: small;
-}
-.form-btn1{
+
+/* BUTTONS */
+.form-btn1 {
     display: flex;
     justify-content: flex-end;
-    margin-right: 10vw;
-    margin-top: 5vh;
-    gap: 3vw;
+    margin-top: 20px;
+    gap: 12px;
+    flex-wrap: wrap;
 }
-.form-btn1 button{
+
+.form-btn1 button {
     background-color: var(--blue);
-    padding: 8px 20px;
-    border-radius: 5px;
-    font-size: medium;
+    padding: 9px 24px;
+    border-radius: 6px;
+    font-size: 0.95rem;
     color: white;
     border: none;
+    cursor: pointer;
+    min-width: 90px;
 }
-.from-text{
-    color:rgb(28, 27, 27);
-    font-size: medium;
-    margin-top: 3vh;
+
+.form-btn1 button:hover {
+    opacity: 0.9;
+}
+
+
+/* ── MOBILE ≤ 600px ── */
+@media (max-width: 600px) {
+
+    /* Container grows with content — no fixed height */
+    .addemployee-container {
+        margin: 8px;
+        width: calc(100% - 16px);
+        padding: 14px;
+        border-radius: 12px;
+        /* allow the whole page to scroll naturally */
+        overflow: visible;
+    }
+
+    /* Stack image above form */
+    .form-cont {
+        height: 80vh;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .p-container {
+        margin-top: 10vh;
+        margin-bottom: 5vh;
+        margin-left: 0px;
+        margin-right: 0px;
+        justify-content: center;
+        padding-top: 0;
+        width: 100%;
+    }
+
+    /* Scrollable fields area with enough room on tiny screens */
+    .from-sections {
+        width: 100%;
+        /* height: 80vh; */
+        max-height: 75vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding-right: 4px;
+        box-sizing: border-box;
+        /* smooth momentum scroll on iOS */
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Every field row stacks to a single column */
+    .from-section1,
+    .from-section2,
+    .from-section2-1,
+    .from-section3,
+    .from-section3-1,
+    .from-section4 {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .from-section1 > div,
+    .from-section2 > div,
+    .from-section2-1 > div,
+    .from-section3 > div,
+    .from-section3-1 > div,
+    .from-section4 > div {
+        flex: none;
+        width: 100%;
+    }
+
+    /* nested date + id row also stacks */
+    .from-section-4-1 {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .from-section-4-1 > div {
+        flex: none;
+        width: 100%;
+    }
+
+    /* inputs and selects fill full width */
+    .from-sections input,
+    .from-sections select {
+        width: 100%;
+        font-size: 1rem;
+        padding: 9px 10px;
+    }
+
+    /* button row stays at bottom, full width on very small screens */
+    .form-btn1 {
+        justify-content: stretch;
+        margin-top: 14px;
+    }
+
+    .form-btn1 button {
+        flex: 1;
+        padding: 11px;
+        font-size: 1rem;
+    }
+}
+
+/* ── VERY SMALL ≤ 400px ── */
+@media (max-width: 400px) {
+
+    .addemployee-container {
+        height: 85vh;
+        margin: 4px;
+        width: calc(100% - 8px);
+        padding: 10px;
+    }
+    .form-cont{
+        height: auto;
+    }
+
+    /* Give the scroll area a bit more room on tiny phones */
+    .from-sections {
+        margin-top: 5vh;
+        max-height: 52vh;
+        height: 80vh;
+        /* background-color: yellowgreen; */
+    }
+
+    .image-wrapper {
+        width: 100px;
+        height: 100px;
+    }
+
+    .from-sections label {
+        font-size: 0.78rem;
+    }
+
+    .from-sections input,
+    .from-sections select {
+        font-size: 0.92rem;
+        padding: 8px 8px;
+    }
+    .p-container{
+        margin-top: 5vh;
+        margin-left: 0px;
+        margin-right: 0px;
+    }
 }

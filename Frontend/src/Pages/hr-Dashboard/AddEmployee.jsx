@@ -2,18 +2,22 @@ import React, { useRef, useState } from "react";
 import { FaPen } from "react-icons/fa";
 import "./AddEmployee.css";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 
 export const AddEmployee = () => {
 
-    const [image, setImage] = useState(null);
+    const [image, setImage] = useState(null);        // preview (base64)
+    const [imageFile, setImageFile] = useState(null); // actual File object
     const [secondform, setsecondform] = useState(false);
     const fileInputRef = useRef();
-    const [changecolor,setchangecolor] = useState(false)
+    const [changecolor, setchangecolor] = useState(false)
 
     const [selectedCountry, setSelectedCountry] = useState("India");
     const [selectedState, setSelectedState] = useState("");
 
-   
+    const nav = useNavigate()
+
     const [formData, setFormData] = useState({
         firstName: "",
         lastName: "",
@@ -43,7 +47,15 @@ export const AddEmployee = () => {
         UAE: { code: "+971", states: ["Dubai", "Abu Dhabi", "Sharjah"] }
     };
 
-  
+    const formatData = (date) => {
+        if (!date) return "";
+        const d = new Date(date);
+        const day = String(d.getDate()).padStart(2, '0');
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const year = String(d.getFullYear());
+        return `${day}-${month}-${year}`
+    }
+
     const handleChange = (e) => {
         const { name, value } = e.target;
         setFormData(prev => ({
@@ -65,7 +77,12 @@ export const AddEmployee = () => {
 
     const handleImageChange = (e) => {
         const file = e.target.files[0];
-        if (file) setImage(URL.createObjectURL(file));
+        if (!file) return;
+        setImageFile(file);
+        // local preview only
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => setImage(reader.result);
     };
 
     const handleEditClick = () => {
@@ -81,49 +98,43 @@ export const AddEmployee = () => {
     const handlesubmit = async (e) => {
         e.preventDefault();
 
-        if (!image) {
+        if (!imageFile) {
             alert("Please upload profile image");
             return;
         }
 
         if (!secondform) {
             setsecondform(true);
-            setchangecolor(true)
+            setchangecolor(true);
         } else {
+            try {
+                // 1. Upload image file — get back a permanent URL
+                const formPayload = new FormData();
+                formPayload.append('image', imageFile);
+                const uploadRes = await axios.post('http://localhost:3000/upload-image', formPayload, {
+                    headers: { 'Content-Type': 'multipart/form-data' }
+                });
+                const imageUrl = uploadRes.data.imageUrl;
 
-            const finalData = {
-                ...formData,
-                image
-            };
+                // 2. Save employee with the stored image URL
+                const finalData = {
+                    ...formData,
+                    dob: formatData(formData.dob),
+                    joiningDate: formatData(formData.joiningDate),
+                    startDate: formatData(formData.startDate),
+                    image: imageUrl
+                };
 
-            console.log("Employee Data ✅", finalData);
-            alert("Employee Saved Successfully ✅");
-            
-            await axios.post("http://localhost:3000/newUsers",formData);
-            alert("Data Stored Sucessfully")
-            setFormData({
-        firstName: "",
-        lastName: "",
-        email: "",
-        mobile: "",
-        dob: "",
-        bloodGroup: "",
-        country: "India",
-        state: "",
-        employeeType: "",
-        joiningDate: "",
-        employeeId: "",
-        designation: "",
-        department: "",
-        team: "",
-        experience: "",
-        university: "",
-        qualification: "",
-        grade: "",
-        startDate: "",
-        endDate: ""
-    })
-        
+                await axios.post('http://localhost:3000/newUsers', finalData);
+                alert('Employee Saved Successfully ✅');
+                setsecondform(false);
+                setchangecolor(false);
+                setImage(null);
+                setImageFile(null);
+            } catch (err) {
+                console.log(err);
+                alert('Failed to save employee. Please try again.');
+            }
         }
     };
 
@@ -131,6 +142,7 @@ export const AddEmployee = () => {
         <div className='addemployee-container'>
 
             <div className='addemployee-nav'>
+                <p className="back-1" onClick={() => nav(-1)}><ArrowBackIcon className="back-icon-1" /></p>
                 <p>Add New Profile</p>
 
                 <div className='addemployee-page-section'>
@@ -200,7 +212,7 @@ export const AddEmployee = () => {
                                             type="text"
                                             value={countryData[selectedCountry].code}
                                             readOnly
-                                            style={{ width: "60px" , outline:"none" }}
+                                            style={{ width: "60px", outline: "none" }}
                                         />
                                         <input type="number" name="mobile" onChange={handleChange} required style={{ flex: 1 }} />
                                     </div>

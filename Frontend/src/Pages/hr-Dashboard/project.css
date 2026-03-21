@@ -1,0 +1,33 @@
+.add-project-btn{
+   display: flex;
+   justify-content: end;
+   margin-right: 2vw;
+   margin-top: 1vh;
+   margin-bottom: 1vh;
+}
+.add-project-btn button{
+    background-color: var(--blue);
+    border: none;
+    color: white;
+    padding: 10px 12px;
+    border-radius: 5px;
+}
+@media (max-width: 480px) {
+    
+    .tablee{
+        margin-left: 10px;
+        padding: 0px;
+    }
+    .leave-page {
+        padding: 10px;
+    }
+
+    .tablee .theadd tr th,
+    .tablee .tbodyy tr td {
+        
+        /* padding: 8px 6px; */
+        font-size: 0.4rem;
+        
+    }
+    
+}

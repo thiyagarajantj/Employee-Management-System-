@@ -1,0 +1,171 @@
+*{
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+.d-c {
+    padding: 16px;
+    box-sizing: border-box;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.d-n {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+}
+
+/* DEPARTMENT CARDS GRID */
+.depart-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    width: 100%;
+    margin-bottom: 24px;
+   height: 30vh;
+   overflow: scroll;
+   
+}
+
+.depart-box {
+    box-sizing: border-box;
+    padding: 20px 16px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    flex: 1 1 180px;
+    max-width: 240px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    height: fit-content;
+}
+
+.depart-box:hover {
+    transform: translateY(-3px);
+}
+
+.depart-box-name {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.depart-e-count {
+    margin-top: 8px;
+    color: grey;
+    font-size: 0.85rem;
+}
+
+/* BOTTOM SECTION: chart + employee list */
+.department-s-2-cont {
+    display: flex;
+    flex-direction: row;
+    /* flex-wrap: wrap; */
+    gap: 10vw;
+    /* width: 60vw; */
+    /* justify-content: space-evenly; */
+    /* align-items: flex-start; */
+    /* width: 100%; */
+}
+
+.dept-chart-wrap {
+    /* flex: 1 1 300px; */
+    min-width: 200;
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+    box-sizing: border-box;
+}
+
+/* SELECTED DEPARTMENT EMPLOYEES */
+.select-d-e {
+    flex: 1 1 220px;
+    min-width: 0;
+    overflow: scroll;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.select-d-e > div {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    
+    padding: 20px 16px;
+    
+    align-items: center;
+    /* max-height: 340px; */
+    overflow-y: auto;
+    width: 100%;
+}
+
+.img-p {
+    height: 48px;
+    width: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.selct-deprt-uni{
+    display: flex;
+    justify-content: space-evenly;
+    font-size: small;
+    color: grey;
+    width: 30vw;
+}
+.select-d-e div:nth-child(odd){
+    background-color: white;
+}
+.select-d-e div:nth-child(even){
+    background-color: rgba(130, 113, 255, 0.07);
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+    .depart-box {
+        flex: 1 1 140px;
+        max-width: 100%;
+    }
+
+    .department-s-2-cont {
+        flex-direction: column;
+    }
+
+    .dept-chart-wrap {
+        width: 100%;
+        flex: none;
+    }
+
+    .select-d-e {
+        width: 100%;
+        flex: none;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .depart-container {
+        gap: 10px;
+        height: 38vh;
+    }
+
+    .depart-box {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+    .dept-chart-wrap{
+        display: none;
+    }
+    .d-n{
+        font-size: medium;
+    }
+    .depart-box-name{
+        font-size: small;
+    }
+    .depart-e-count{
+        font-size: xx-small;
+    }
+    .selct-deprt-uni p{
+        font-size: 8px;
+    }
+}
