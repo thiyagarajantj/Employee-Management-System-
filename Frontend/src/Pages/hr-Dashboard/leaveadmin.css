@@ -90,6 +90,26 @@
     color: white;
 }
 
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-badge.accepted {
+    background-color: #f6ffed;
+    color: #52c41a;
+    border: 1px solid #b7eb8f;
+}
+
+.status-badge.rejected {
+    background-color: #fff1f0;
+    color: #ff4d4f;
+    border: 1px solid #ffa39e;
+}
+
 @media (max-width: 480px) {
     
     .table{
@@ -106,4 +126,15 @@
         font-size: 0.4rem;
         
     }
+    .leave-action-btns button {
+    box-sizing: border-box;
+    /* padding: 6px 14px; */
+    display: flex;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 10px;
+    white-space: nowrap;
+    min-height: 12px;
+}
 }

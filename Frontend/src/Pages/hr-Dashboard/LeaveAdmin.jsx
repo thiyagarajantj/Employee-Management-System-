@@ -18,79 +18,60 @@ export const LeaveAdmin = () => {
 
     // UPDATE STATUS
     const updateStatus = async (id, status) => {
+        const target = allleaves.find(l => l._id === id)
+        await axios.patch(`http://localhost:3000/leaves/${id}`, { status })
 
-        await axios.patch(`http://localhost:3000/leaves/${id}`, {
-            status: status
+        // notify
+        await axios.post('http://localhost:3000/notifications', {
+            employeeId: target?.employeeId,
+            type: 'leave',
+            status,
+            message: `Leave request for ${target?.name} (${target?.employeeId}) has been ${status}`
         })
 
-        // refresh list
         handleget()
     }
 
     return (
-        <div>
-              <p className="l-t"><b>Leave Request</b></p>
-
-            {
-                allleaves.map((val) => (
-
-                    <table className="table">
-                        <thead className="thead">
-                            <tr>
-                                <th className="th1">Name</th>
-                                <th className="th2">EmployeeID</th>
-                                <th className="th3">LeaveType</th>
-                                <th className="th4">Reason</th>
-                                <th className="th5">From</th>
-                                <th className="th6">To</th>
-                                <th className="th7">Status</th>
-                            </tr>
-                        </thead>
-                        <tbody className="tbody">
-                            <tr key={val.id} >
-
-                              
-
-                                <td>{val.name} </td>
+        <div className="leave-page">
+            <p className="l-t"><b>Leave Request</b></p>
+            <div className="leave-table-wrapper">
+                <table className="table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Employee ID</th>
+                            <th>Leave Type</th>
+                            <th>Reason</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {allleaves.map((val) => (
+                            <tr key={val._id}>
+                                <td>{val.name}</td>
                                 <td>{val.employeeId}</td>
-
                                 <td>{val.leaveType}</td>
-
-                                <td> {val.reason}</td>
-
+                                <td>{val.reason}</td>
+                                <td>{val.fromDate}</td>
+                                <td>{val.toDate}</td>
                                 <td>
-                                    <p> {val.fromDate}</p>
-                                    
+                                    {val.status === "Pending" ? (
+                                        <div className="leave-action-btns">
+                                            <button onClick={() => updateStatus(val._id, "Rejected")}>Reject</button>
+                                            <button onClick={() => updateStatus(val._id, "Accepted")}>Accept</button>
+                                        </div>
+                                    ) : (
+                                        <span className={`status-badge ${val.status.toLowerCase()}`}>{val.status}</span>
+                                    )}
                                 </td>
-                                <td><p> {val.toDate}</p></td>
-
-                                {/* STATUS LOGIC */}
-
-                                {val.status === "Pending" ? (
-                                    <div>
-                                        <button
-                                            onClick={() => updateStatus(val._id, "Rejected")}
-                                        >
-                                            Reject
-                                        </button>
-
-                                        <button
-                                            onClick={() => updateStatus(val._id, "Accepted")}
-                                        >
-                                            Accept
-                                        </button>
-                                    </div>
-                                ) : (
-                                    < td className="sts">{val.status}</td>
-                                )}
-
                             </tr>
-
-                        </tbody>
-                    </table>
-                ))
-            }
-
+                        ))}
+                    </tbody>
+                </table>
+            </div>
         </div>
     )
 }

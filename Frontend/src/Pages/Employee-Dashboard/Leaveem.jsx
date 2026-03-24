@@ -79,6 +79,14 @@ export const EmployeeLeave = () => {
         reason: form.reason,
         status: 'Pending'
       })
+
+      // notify HR
+      await axios.post('http://localhost:3000/notifications', {
+        employeeId: user?.employeeId,
+        type: 'leave',
+        message: `${user?.firstName} (${user?.employeeId}) requested ${form.leaveType} from ${form.fromDate} to ${form.toDate}`
+      })
+
       setShowForm(false)
       getLeaves()
     } catch (err) {

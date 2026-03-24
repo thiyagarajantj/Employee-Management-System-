@@ -1,2 +1,24 @@
-/Frontend
-/Backend
+# Dependencies
+node_modules/
+Frontend/node_modules/
+Backend/node_modules/
+
+# Build output
+Frontend/dist/
+Frontend/build/
+
+# Uploads (user files)
+Backend/uploads/
+
+# Env files
+.env
+Frontend/.env
+Backend/.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

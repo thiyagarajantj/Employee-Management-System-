@@ -99,6 +99,7 @@
 .notif-dot.green  { background: #10b981; }
 .notif-dot.yellow { background: #f59e0b; }
 .notif-dot.blue   { background: var(--blue); }
+.notif-dot.orange { background: #f97316; }
 
 .notif-body {
     flex: 1;

@@ -34,9 +34,10 @@ export const Notification = () => {
         return `${Math.floor(h / 24)}d ago`
     }
 
-    const statusColor = (status) => {
-        if (status === 'Complete') return 'notif-dot green'
-        if (status === 'In Process') return 'notif-dot yellow'
+    const statusColor = (n) => {
+        if (n.type === 'leave') return 'notif-dot orange'
+        if (n.status === 'Complete') return 'notif-dot green'
+        if (n.status === 'In Process') return 'notif-dot yellow'
         return 'notif-dot blue'
     }
 
@@ -70,7 +71,7 @@ export const Notification = () => {
                 ) : (
                     notifs.map(n => (
                         <div className='notif-item' key={n._id}>
-                            <span className={statusColor(n.status)} />
+                            <span className={statusColor(n)} />
                             <div className='notif-body'>
                                 <p className='notif-msg'>{n.message}</p>
                                 <p className='notif-time'>{timeAgo(n.createdAt)}</p>

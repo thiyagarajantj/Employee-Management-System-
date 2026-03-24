@@ -1,0 +1,36 @@
+const EmployeeSchema = new mongoose.Schema({
+    name: String,
+    email: String,
+    department: String,
+    projects: [
+        {
+            projectName: String,
+            description: String,
+            startDate: String,
+            endDate: String
+        }
+    ]
+})
+
+const Employee = mongoose.model("Employee", EmployeeSchema)
+const DepartmentSchema = new mongoose.Schema({
+    name: String
+})
+
+const Department = mongoose.model("Department", DepartmentSchema)
+app.get("/departments", async (req, res) => {
+
+    const departments = await Department.find()
+
+    res.json(departments)
+
+})
+app.get("/employees/:department", async (req, res) => {
+
+    const dept = req.params.department
+
+    const employees = await Employee.find({ department: dept })
+
+    res.json(employees)
+
+})
