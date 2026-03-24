@@ -128,7 +128,7 @@
     }
     .leave-action-btns button {
     box-sizing: border-box;
-    /* padding: 6px 14px; */
+    
     display: flex;
     border: none;
     border-radius: 6px;

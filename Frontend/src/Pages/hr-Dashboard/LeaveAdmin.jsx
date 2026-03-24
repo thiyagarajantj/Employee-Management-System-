@@ -6,7 +6,7 @@ export const LeaveAdmin = () => {
 
     const [allleaves, setAllLeaves] = useState([])
 
-    // GET leaves
+  
     const handleget = async () => {
         const res = await axios.get("http://localhost:3000/leaves")
         setAllLeaves(res.data)
@@ -16,7 +16,7 @@ export const LeaveAdmin = () => {
         handleget()
     }, [])
 
-    // UPDATE STATUS
+   
     const updateStatus = async (id, status) => {
         const target = allleaves.find(l => l._id === id)
         await axios.patch(`http://localhost:3000/leaves/${id}`, { status })
